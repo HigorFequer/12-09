@@ -65,6 +65,10 @@ body {
   text-decoration: none;
 }
 
+img {
+  width: 7vw;
+  height: 9vh;
+}
 
 .logo {
   width: 28px;
@@ -148,10 +152,14 @@ body {
 }
 
 
+
+
 .hero p {
   margin: 0 0 20px;
   color: #040404;
 }
+
+
 
 .cta {
   display:
@@ -159,6 +167,7 @@ body {
   gap: 12px;
   margin-bottom: 16px;
 }
+
 
 .badges {
   list-style: none;
@@ -170,15 +179,20 @@ body {
   gap: 8px;
 }
 
+
 .badges li {
   font-size: 14px;
   color: var(--muted);
 }
 
+
+
 .hero-illustration {
   position: relative;
   height: 320px;
 }
+
+
 
 .hero-illustration .cloud,
 .hero-illustration .folder,
@@ -186,6 +200,8 @@ body {
   position: absolute;
   border-radius: 10px;
 }
+
+
 
 .cloud {
   width: 240px;
@@ -196,6 +212,8 @@ body {
   filter: drop-shadow(0 15px 30px rgba(0, 0, 0, .5));
 }
 
+
+
 .folder {
   width: 160px;
   height: 110px;
@@ -204,6 +222,7 @@ body {
   top: 40%;
   transform: rotate(-6deg);
 }
+
 
 .lock {
   width: 60px;
@@ -230,18 +249,6 @@ body {
   transform: translateX(-50%);
   background: transparent;
 }
-
-
-
-/* Cards & Sections */
-.container {
-  max-width: 880px;
-  margin: 0 auto;
-  padding: 32px 20px;
-}
-
-
-
 
 .features {
   max-width: 1100px;
@@ -384,113 +391,103 @@ input:focus {
 
 
 
-
-
-
-/* Footer */
-.footer {
-  background-color: #74c0bc;
-  color: #03070c;
-  padding: 10px 30px;
-  font-family: sans-serif;
+:root {
+  --secondary: #1e2630;
+  --secondary-foreground: #c0c4c9;
+  --small: 0.85rem;
 }
 
-.footer-content {
-  display: flex;
-  justify-content: space-between;
-  gap: 250px;
-  max-width: 1200px;
-  margin: auto;
+/* ======================
+   FOOTER
+====================== */
+.site-footer {
+  background-color: var(--secondary);
+  color: var(--secondary-foreground);
 }
 
-.footer-left {
-  flex: 1 1 45%;
-  min-width: 280px;
+.footer-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.3rem;
 }
 
-.footer-left h2 {
-  font-size: 28px;
-  /* Aumentado o tamanho da fonte para maior destaque */
-  margin-bottom: 16px;
-  /* Aumentado a margem inferior para mais espaço */
-  color: #0e0404;
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  max-width: 1100px;
+  margin: 0 auto;
 }
 
-.footer-left p {
-  margin-bottom: 24px;
-  /* Maior espaçamento entre o parágrafo e o botão */
-  line-height: 1.8;
-  /* Maior espaçamento entre as linhas */
-  color: #000408;
+.footer-grid h4 {
+  color: white;
+  font-weight: 600;
 }
 
-.project-btn {
-  background-color: #22c55e;
-  color: #fff;
-  padding: 16px 24px;
-  /* Aumentado o padding para um botão mais espaçoso */
-  text-decoration: none;
-  border-radius: 6px;
-  font-weight: bold;
-  display: inline-block;
-  transition: background-color 0.3s ease;
-  margin-top: 16px;
-  /* Adicionado espaço entre o parágrafo e o botão */
+.footer-grid .logo {
+  color: white;
+  font-weight: 700;
 }
 
-.project-btn:hover {
-  background-color: #16a34a;
+.footer-grid p {
+  color: var(--secondary-foreground);
 }
 
-.footer-right {
-  flex: 1 1 45%;
-  min-width: 6px;
-  padding: 10px 30px;
-}
-
-.footer-info {
+.footer-links {
   list-style: none;
   padding: 0;
-  margin: 0 0 24px 0;
-  /* Aumentado o espaçamento entre a lista de informações e os links sociais */
+  margin: 0;
 }
 
-.footer-info li {
-  margin-bottom: 14px;
-  /* Mais espaçamento entre os itens da lista */
+.footer-links li {
+  margin-bottom: 0.75rem;
 }
 
-.footer-info a {
-  color: #03090f;
+.footer-links a {
+  color: var(--secondary-foreground);
   text-decoration: none;
+  transition: color 0.3s ease;
 }
 
-.footer-info a:hover {
-  text-decoration: underline;
+.footer-links a:hover {
+  color: white;
 }
 
+.social-links {
+  display: flex;
+  gap: 1rem;
+}
 
+.social-links a {
+  color: var(--secondary-foreground);
+  font-size: 1.5rem;
+  transition: color 0.3s ease;
+}
 
-/* Responsivo */
-@media (max-width: 768px) {
-  .footer-content {
-    flex-direction: column;
-    gap: 40px;
-    /* Garantir espaçamento adequado em telas menores */
+.social-links a:hover {
+  color: white;
+}
+
+.copyright {
+  text-align: center;
+  border-top: 1px solid hsl(215, 25%, 30%);
+  color: var(--secondary-foreground);
+  font-size: var(--small);
+}
+
+/* Responsividade */
+@media (min-width: 768px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
-
-/* Responsivo */
-@media (max-width: 768px) {
-  .footer-content {
-    flex-direction: column;
-    gap: 40px;
+@media (min-width: 1024px) {
+  .footer-grid {
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 4rem;
   }
 }
-
-
-
 
 /* Lari)- respansividade */
 @media (max-width: 860px) {
@@ -664,11 +661,9 @@ body {
 .nav-toggle {
   display: none;
   background: transparent;
-
   border: 0;
   font-size: 24px;
-
-  color: #fff;
+  color: #000;
 }
 
 /* Hero */
@@ -749,12 +744,16 @@ body {
   height: 320px;
 }
 
+
+
 .hero-illustration .cloud,
 .hero-illustration .folder,
 .hero-illustration .lock {
   position: absolute;
   border-radius: 10px;
 }
+
+
 
 .cloud {
   width: 240px;
@@ -765,6 +764,8 @@ body {
   filter: drop-shadow(0 15px 30px rgba(0, 0, 0, .5));
 }
 
+
+
 .folder {
   width: 160px;
   height: 110px;
@@ -774,6 +775,7 @@ body {
   transform: rotate(-6deg);
 }
 
+
 .lock {
   width: 60px;
   height: 70px;
@@ -782,6 +784,7 @@ body {
   top: 18%;
   border-radius: 8px 8px 4px 4px;
 }
+
 
 .lock::before {
   content: "";
@@ -797,13 +800,6 @@ body {
   background: transparent;
 }
 
-/* Cards & Sections */
-.container {
-  max-width: 880px;
-  margin: 0 auto;
-  padding: 32px 20px;
-}
-
 .features {
   max-width: 1100px;
   margin: 0 auto;
@@ -813,6 +809,9 @@ body {
   grid-template-columns: repeat(auto-fit,
       minmax(240px, 1fr));
 }
+
+
+
 
 .card {
 
@@ -824,11 +823,15 @@ body {
   box-shadow: 0 0 0 1px rgba(79, 70, 229, .04) inset;
 }
 
+
+
 .form {
   width: 100%;
   max-width: 420px;
   margin-inline: auto;
 }
+
+
 
 .form-row {
   display: flex;
@@ -836,6 +839,8 @@ body {
   align-items: center;
   gap: 10px;
 }
+
+
 
 .checkbox {
   display: inline-flex;
@@ -845,6 +850,8 @@ body {
 }
 
 /* botão ((Lari)- */
+
+
 
 .btn {
   display: inline-flex;
@@ -858,6 +865,8 @@ body {
   color: #fff;
 }
 
+
+
 .btn.primary {
   background: linear-gradient(90deg,
       var(--brand),
@@ -865,14 +874,23 @@ body {
   border-color: transparent;
 }
 
+
+
+
 .btn.ghost {
   background: transparent;
 }
+
+
+
 
 .btn:focus-visible {
   outline: 2px solid ar(--ring);
   outline-offset: 2px;
 }
+
+
+
 
 /* Form */
 
@@ -881,6 +899,8 @@ label {
   margin: 12px 0 6px;
   font-weight: 600;
 }
+
+
 
 input[type="email"],
 
@@ -898,6 +918,11 @@ input:focus {
   border-color: transparent;
 }
 
+
+
+
+
+
 .error {
   color: var(--danger);
   height: 18px;
@@ -910,6 +935,12 @@ input:focus {
   font-size: 12px;
   color: var(--muted);
 }
+
+
+
+
+
+
 
 
 /* Lari)- responsividade */
@@ -929,7 +960,7 @@ input:focus {
     top: 56px;
     right: 16px;
     flex-direction: column;
-    background: var(--surface);
+    background: var(--ring);
     border: 1px solid rgba(229, 226, 237, 0.06);
     padding: 10px;
     border-radius: 12px;
@@ -945,6 +976,7 @@ input:focus {
 }
 
 
+
 /* Ajuste do V-LIBRAS (LARII) */
 
 
@@ -956,8 +988,10 @@ input:focus {
 }
 
 
+
 /* Ajuste Ajuste do V-LIBRAS (LARII)
  */
+
 
 
 .vw-plugin-wrapper {
@@ -966,11 +1000,14 @@ input:focus {
 
 /* Opcional: ajuste de fundo ou sombra do plugin */
 
+
 .vw-plugin-top-wrapper {
   background-color: #f5e9e9 !important;
   /* ou transparente */
   box-shadow: none
 }
+
+
 
 /* Pagina SOBRE CONFIGURAÇOES (LARII) */
 
@@ -981,7 +1018,11 @@ list {
 }
 
 
+
+
 /* Configuraçoes e estilização do Carrossel (LARII) */
+
+
 
 
 /* Inicio est.*/
@@ -994,14 +1035,14 @@ body {
   color: #333;
 }
 
-.container {
-  max-width: 900px;
-  margin: 2rem auto;
-  padding: 0 1rem;
-}
-
 h1,
 h2 {
+  color: #1a1a1a;
+}
+
+.carouselh2 {
+  text-align: center;
+  margin-bottom: 1.5rem;
   color: #1a1a1a;
 }
 
@@ -1031,7 +1072,6 @@ h2 {
 }
 
 .nav a {
-  margin-left: 1rem;
   text-decoration: none;
   color: #030101;
   font-weight: 700;
@@ -1075,7 +1115,9 @@ h2 {
 }
 
 
+
 /* Final est.* Carrossel Larii/
+
 
 
 /* 🔹 NOVA SEÇÃO DE DESTAQUE pagna sobre nosso produto */
@@ -1141,6 +1183,9 @@ h2 {
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
 }
 
+
+
+
 ody {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   line-height: 1.6;
@@ -1150,7 +1195,7 @@ ody {
   padding: 0;
 }
 
-.container {
+.grid-container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 2rem 1rem;
@@ -1183,6 +1228,7 @@ ody {
   height: 100%;
   box-sizing: border-box;
   transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+  gap: 20px;
 }
 
 .card:hover {

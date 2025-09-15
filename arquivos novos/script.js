@@ -1,3 +1,5 @@
+lucide.createIcons();
+
 // JS básico do site DG (sem backend)
 (function () {
   const year = document.getElementById('year');
@@ -75,4 +77,16 @@ document.addEventListener("DOMContentLoaded", () => {
     // troca automaticamente a cada 3 segundos
     setInterval(nextImage, 3000);
   }
+});
+
+document.querySelectorAll(".external-link").forEach(link => {
+  link.addEventListener("click", function (event) {
+    event.preventDefault(); // impede o redirecionamento imediato
+    const url = this.href;
+
+    alert("Você está sendo redirecionado para um link externo do Linkedin.");
+
+    // depois do alerta, abre o link
+    window.open(url, "_blank");
+  });
 });
